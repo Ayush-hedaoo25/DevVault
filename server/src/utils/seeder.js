@@ -10,6 +10,10 @@ import Tool from '../models/Tool.js';
 import Comment from '../models/Comment.js';
 
 const seed = async () => {
+  if (process.env.NODE_ENV === 'production') {
+    console.error('❌ Seeder must NOT be run in production environments!');
+    process.exit(1);
+  }
   await connectDB();
 
   console.log('🗑️  Dropping existing data...');

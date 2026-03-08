@@ -18,9 +18,9 @@ const Settings = () => {
     email: user?.email || '',
     bio: user?.bio || '',
     avatar: user?.avatar || '',
-    github: user?.github || '',
-    twitter: user?.twitter || '',
-    website: user?.website || '',
+    github: user?.socialLinks?.github || '',
+    twitter: user?.socialLinks?.twitter || '',
+    website: user?.socialLinks?.website || '',
   });
 
   const [securityForm, setSecurityForm] = useState({
