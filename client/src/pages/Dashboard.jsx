@@ -32,9 +32,9 @@ const Dashboard = () => {
         api.get('/bookmarks?limit=5').catch(() => ({ data: { bookmarks: [] } })),
       ]);
 
-      const snippets = snipRes.data?.snippets || snipRes.data || [];
-      const articles = artRes.data?.articles || artRes.data || [];
-      const bookmarks = bkRes.data?.bookmarks || bkRes.data || [];
+      const snippets = snipRes.data?.data || snipRes.data?.snippets || [];
+      const articles = artRes.data?.data || artRes.data?.articles || [];
+      const bookmarks = bkRes.data?.data || bkRes.data?.bookmarks || [];
 
       setRecentSnippets(snippets.slice(0, 3));
       setRecentArticles(articles.slice(0, 3));

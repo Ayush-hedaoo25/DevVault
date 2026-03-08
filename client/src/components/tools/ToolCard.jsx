@@ -39,7 +39,7 @@ const ToolCard = ({ tool, onUpdate }) => {
     setVoted(!wasVoted);
     setVotes(prev => wasVoted ? prev - 1 : prev + 1);
     try {
-      await api.put(`/tools/${tool._id}/vote`);
+      await api.put(`/tools/${tool._id}/vote`, { vote: voted ? 'down' : 'up' });
       onUpdate?.();
     } catch {
       setVoted(wasVoted);

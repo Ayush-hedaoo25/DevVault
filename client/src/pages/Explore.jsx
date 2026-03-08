@@ -36,9 +36,9 @@ const Explore = () => {
         api.get(`/tools?search=${encodeURIComponent(q)}&limit=12`).catch(() => ({ data: { tools: [] } })),
       ]);
       setResults({
-        snippets: snipRes.data?.snippets || snipRes.data || [],
-        articles: artRes.data?.articles || artRes.data || [],
-        tools: toolRes.data?.tools || toolRes.data || [],
+        snippets: snipRes.data?.data || snipRes.data?.snippets || [],
+        articles: artRes.data?.data || artRes.data?.articles || [],
+        tools: toolRes.data?.data || toolRes.data?.tools || [],
       });
     } catch {
       // silently fail

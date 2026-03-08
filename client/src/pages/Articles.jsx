@@ -33,8 +33,8 @@ const Articles = () => {
         ...(category !== 'all' && { category }),
       });
       const { data } = await api.get(`/articles?${params}`);
-      setArticles(data.articles || data || []);
-      setTotalPages(data.totalPages || 1);
+      setArticles(data.data || data.articles || []);
+      setTotalPages(data.pagination?.pages || data.totalPages || 1);
     } catch {
       toast.error('Failed to load articles');
     } finally {

@@ -9,7 +9,7 @@ import Modal from '../components/common/Modal';
 import Loader from '../components/common/Loader';
 import api from '../api/axios';
 
-const CATEGORIES = ['all', 'Editor', 'Framework', 'Library', 'Database', 'DevOps', 'Design', 'Testing', 'Security', 'Other'];
+const CATEGORIES = ['all', 'IDE', 'CI/CD', 'Monitoring', 'Security', 'Database', 'Cloud', 'Testing', 'Other'];
 const PRICING = ['all', 'Free', 'Paid', 'Freemium', 'Open Source'];
 
 const Tools = () => {
@@ -33,7 +33,7 @@ const Tools = () => {
         ...(pricing !== 'all' && { pricing }),
       });
       const { data } = await api.get(`/tools?${params}`);
-      setTools(data.tools || data || []);
+      setTools(data.data || data.tools || []);
     } catch {
       toast.error('Failed to load tools');
     } finally {

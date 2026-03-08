@@ -26,7 +26,7 @@ const SnippetDetail = () => {
   const fetchSnippet = async () => {
     try {
       const { data } = await api.get(`/snippets/${id}`);
-      const s = data.snippet || data;
+      const s = data.data || data.snippet || data;
       setSnippet(s);
       setLiked(s.likes?.includes?.(user?._id) || false);
       setLikeCount(s.likes?.length || 0);

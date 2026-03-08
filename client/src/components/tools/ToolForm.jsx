@@ -4,7 +4,7 @@ import { FiX } from 'react-icons/fi';
 import Button from '../common/Button';
 import api from '../../api/axios';
 
-const CATEGORIES = ['Editor', 'Framework', 'Library', 'Database', 'DevOps', 'Design', 'Testing', 'Security', 'Other'];
+const CATEGORIES = ['IDE', 'CI/CD', 'Monitoring', 'Security', 'Database', 'Cloud', 'Testing', 'Other'];
 const PRICING_OPTIONS = ['Free', 'Paid', 'Freemium', 'Open Source'];
 
 const ToolForm = ({ onSuccess, onCancel }) => {

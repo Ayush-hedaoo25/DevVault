@@ -17,7 +17,7 @@ const CommentSection = ({ resourceId, resourceType }) => {
     setLoading(true);
     try {
       const { data } = await api.get(`/comments?resourceId=${resourceId}&resourceType=${resourceType}`);
-      setComments(data.comments || data || []);
+      setComments(data.data || data.comments || []);
     } catch {
       setComments([]);
     } finally {

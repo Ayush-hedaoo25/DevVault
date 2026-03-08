@@ -57,7 +57,7 @@ const ArticleDetail = () => {
   const fetchArticle = async () => {
     try {
       const { data } = await api.get(`/articles/${id}`);
-      const a = data.article || data;
+      const a = data.data || data.article || data;
       setArticle(a);
       setLiked(a.likes?.includes?.(user?._id) || false);
       setLikeCount(a.likes?.length || 0);

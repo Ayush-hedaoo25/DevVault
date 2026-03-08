@@ -37,8 +37,8 @@ const SearchBar = ({ placeholder = 'Search...', inline = false }) => {
           api.get(`/articles?search=${encodeURIComponent(debouncedQuery)}&limit=3`).catch(() => ({ data: { articles: [] } })),
         ]);
         const combined = [
-          ...(snippets.data?.snippets || []).map(s => ({ ...s, type: 'snippet' })),
-          ...(articles.data?.articles || []).map(a => ({ ...a, type: 'article' })),
+          ...(snippets.data?.data || snippets.data?.snippets || []).map(s => ({ ...s, type: 'snippet' })),
+          ...(articles.data?.data || articles.data?.articles || []).map(a => ({ ...a, type: 'article' })),
         ];
         setResults(combined);
         setShowDropdown(true);

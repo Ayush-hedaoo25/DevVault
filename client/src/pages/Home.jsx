@@ -58,8 +58,8 @@ const Home = () => {
           api.get('/snippets?limit=6&sort=likes').catch(() => ({ data: { snippets: [] } })),
           api.get('/articles?limit=3&sort=likes').catch(() => ({ data: { articles: [] } })),
         ]);
-        setSnippets(snipRes.data?.snippets || snipRes.data || []);
-        setArticles(artRes.data?.articles || artRes.data || []);
+        setSnippets(snipRes.data?.data || snipRes.data?.snippets || []);
+        setArticles(artRes.data?.data || artRes.data?.articles || []);
       } catch {
         // silently fail
       } finally {

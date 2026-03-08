@@ -33,8 +33,8 @@ const Snippets = () => {
         ...(language !== 'all' && { language }),
       });
       const { data } = await api.get(`/snippets?${params}`);
-      setSnippets(data.snippets || data || []);
-      setTotalPages(data.totalPages || 1);
+      setSnippets(data.data || data.snippets || []);
+      setTotalPages(data.pagination?.pages || data.totalPages || 1);
     } catch {
       toast.error('Failed to load snippets');
     } finally {

@@ -31,8 +31,8 @@ const Profile = () => {
           api.get(`/articles?author=${id}&limit=20`).catch(() => ({ data: { articles: [] } })),
         ]);
         setProfile(profileRes.data?.user || profileRes.data);
-        setSnippets(snipRes.data?.snippets || snipRes.data || []);
-        setArticles(artRes.data?.articles || artRes.data || []);
+        setSnippets(snipRes.data?.data || snipRes.data?.snippets || []);
+        setArticles(artRes.data?.data || artRes.data?.articles || []);
       } catch {
         toast.error('Failed to load profile');
       } finally {

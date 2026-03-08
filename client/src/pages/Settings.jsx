@@ -41,8 +41,8 @@ const Settings = () => {
     e.preventDefault();
     setProfileLoading(true);
     try {
-      const { data } = await api.put('/users/profile', profileForm);
-      updateUser(data.user || data);
+      const { data } = await api.put('/auth/update-profile', profileForm);
+      updateUser(data.user || data.data || data);
       toast.success('Profile updated successfully!');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Failed to update profile');
@@ -63,7 +63,7 @@ const Settings = () => {
     }
     setSecurityLoading(true);
     try {
-      await api.put('/users/password', {
+      await api.put('/auth/change-password', {
         currentPassword: securityForm.currentPassword,
         newPassword: securityForm.newPassword,
       });

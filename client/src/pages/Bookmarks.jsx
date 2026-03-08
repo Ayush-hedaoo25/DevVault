@@ -26,7 +26,7 @@ const Bookmarks = () => {
         ...(category !== 'all' && { category }),
       });
       const { data } = await api.get(`/bookmarks?${params}`);
-      setBookmarks(data.bookmarks || data || []);
+      setBookmarks(data.data || data.bookmarks || []);
     } catch {
       toast.error('Failed to load bookmarks');
     } finally {
